@@ -1,0 +1,25 @@
+pragma language_version 0.29;
+
+// CLASSROOM MODEL ONLY: a public state machine; NO coins, escrowed funds,
+// signatures, authorization, settlement or enforceable deadlines.
+// 0=created, 1=marked funded, 2=marked released, 3=marked refunded.
+export ledger stage: Uint<8>;
+
+constructor() {
+  stage = 0;
+}
+
+export circuit markFunded(): [] {
+  assert(stage == 0, "Escrow is no longer in CREATED state");
+  stage = 1;
+}
+
+export circuit markReleased(): [] {
+  assert(stage == 1, "Escrow must be marked funded first");
+  stage = 2;
+}
+
+export circuit markRefunded(): [] {
+  assert(stage == 1, "Escrow must be marked funded first");
+  stage = 3;
+}

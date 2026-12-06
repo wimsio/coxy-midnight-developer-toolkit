@@ -1,0 +1,83 @@
+{
+  "name": "coxy-midnight-developer-toolkit",
+  "version": "2.2.3",
+  "description": "Midnight Compact CLI, YAD desktop, deployed-contract interaction, Docker and Nix tooling for Linux and WSL2",
+  "type": "module",
+  "bin": {
+    "coxy-midnight": "bin/coxy-midnight.mjs"
+  },
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "midnight",
+    "compact",
+    "zero-knowledge",
+    "student",
+    "smart-contracts",
+    "ledger9"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "start": "node bin/coxy-midnight.mjs start",
+    "gui": "bash gui.sh",
+    "menu": "bash start.sh --menu",
+    "contract:state": "bash coxy-issuer.sh contract-state",
+    "contract:call": "bash coxy-issuer.sh contract-call",
+    "gui:check": "bash gui.sh --check",
+    "repair:sync": "bash coxy-issuer.sh repair-sync-feedback",
+    "setup": "node bin/coxy-midnight.mjs start --install-only",
+    "precheck": "node bin/coxy-midnight.mjs start --check",
+    "doctor": "node bin/coxy-midnight.mjs doctor --offline",
+    "templates": "node bin/coxy-midnight.mjs templates",
+    "new": "node bin/coxy-midnight.mjs new",
+    "compile": "node bin/coxy-midnight.mjs compile",
+    "contracts": "node bin/coxy-midnight.mjs contracts",
+    "student-check": "node bin/coxy-midnight.mjs student-check",
+    "test": "bash tests/run-all.sh",
+    "pack:check": "npm pack --dry-run",
+    "edit": "node bin/coxy-midnight.mjs edit",
+    "artifacts": "node bin/coxy-midnight.mjs artifacts",
+    "journey": "node bin/coxy-midnight.mjs journey",
+    "interact": "bash start.sh --interact",
+    "release:verify": "bash scripts/release-verify.sh"
+  },
+  "files": [
+    "bin/",
+    "scripts/",
+    "templates/",
+    "modules/",
+    "contract/",
+    "lib/",
+    "tests/",
+    "docs/",
+    "coxy-issuer.sh",
+    "gui.sh",
+    "gui/",
+    "coxy-issuer-windows.ps1",
+    "start.sh",
+    "start.ps1",
+    "README.md",
+    "SECURITY.md",
+    "STUDENT-LAB.md",
+    "CHANGELOG.md",
+    "Dockerfile",
+    "compose.yaml",
+    "flake.nix",
+    "START-HERE.txt",
+    "LOCAL-GIT-NPM.md",
+    "UPGRADE-v2.1.5.md",
+    "UPGRADE-v2.1.7.md",
+    "UPGRADE-v2.1.9.md",
+    "UPGRADE-v2.2.0.md",
+    "UPGRADE-v2.2.1.md",
+    "UPGRADE-v2.2.2.md",
+    "nix/",
+    ".github/",
+    "UPGRADE-v2.2.3.md"
+  ],
+  "funding": "https://midnight.network/"
+}

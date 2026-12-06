@@ -1,0 +1,52 @@
+// Coxy Midnight v2.6.0.4.2.3.9 — Candidate Ledger 9 Preview issuer.
+// SOURCE ONLY: independently compile and audit before deployment.
+// Requires Compact compiler 0.37.0 and language 0.29 on Preview (Ledger 9).
+// No issuer secrets, private coin details or network credentials belong here.
+pragma language_version 0.29;
+import CompactStandardLibrary;
+
+witness issuerMinterSecret(): Bytes<32>;
+witness issuerNonceSeed(): Bytes<32>;
+
+// Immutable issuer identity commitment. Not a wallet address.
+export sealed ledger issuerMinterCommitment: Bytes<32>;
+export ledger lastNonceIndex: Uint<128>;
+export ledger mintCount: Counter;
+
+export pure circuit deriveIssuerCommitment(secret: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([
+    pad(32, "coxy:preview:issuer-auth:v1"), secret
+  ]);
+}
+
+constructor() {
+  issuerMinterCommitment = disclose(deriveIssuerCommitment(issuerMinterSecret()));
+  lastNonceIndex = 0;
+}
+
+// Minting happens in the authorized ISSUER wallet's Compact runtime.
+// The fresh coin is immediately sent to the issuer wallet. Funding a
+// different wallet is a SEPARATE native shielded Wallet SDK transaction.
+// Amount/nonce index guards are public. Mint amount max is per call,
+// NOT a global supply cap. Testnet only. An audited cap needs a revision.
+export circuit mintToIssuer(amount: Uint<64>, nonceIndex: Uint<128>): [] {
+  assert(issuerMinterCommitment == deriveIssuerCommitment(issuerMinterSecret()),
+    "issuer not authorized");
+  assert(disclose(amount) > 0, "mint amount must be positive");
+  assert(disclose(amount) <= 1000, "preview test mint limited to 1000 raw units");
+  assert(disclose(nonceIndex) > lastNonceIndex, "mint nonce index must increase");
+  const freshNonce = disclose(evolveNonce(disclose(nonceIndex), issuerNonceSeed()));
+  const coin = mintShieldedToken(
+    pad(32, "coxy:preview:shielded-test:v1"),
+    disclose(amount),
+    freshNonce,
+    right<ZswapCoinPublicKey, ContractAddress>(kernel.self())
+  );
+  sendImmediateShielded(
+    coin,
+    left<ZswapCoinPublicKey, ContractAddress>(ownPublicKey()),
+    coin.value
+  );
+  lastNonceIndex = disclose(nonceIndex);
+  mintCount.increment(1);
+}

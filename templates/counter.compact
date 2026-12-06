@@ -1,0 +1,9 @@
+pragma language_version 0.29;
+import CompactStandardLibrary;
+
+// Lesson 2: publicly count visits. No authorization or privacy policy.
+export ledger visits: Counter;
+
+export circuit increment(): [] {
+  visits.increment(1);
+}

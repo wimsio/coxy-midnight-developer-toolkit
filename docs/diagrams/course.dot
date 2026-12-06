@@ -1,0 +1,7 @@
+digraph Course {
+  graph [rankdir=LR, pad=.15, nodesep=.22, ranksep=.22,bgcolor="white"];
+  node [shape=box,style="rounded,filled",color="#CBD8E5",fillcolor="#EAF2FA",fontname="DejaVu Sans",fontsize=10,margin="0.15,0.12"];
+  edge [color="#7290A9",arrowsize=.55];
+  a[label="A\nTools"];b[label="B\nWorkspace"];c[label="C\nTemplate"];d[label="D\nSource"];e[label="E\nCompile"];f[label="F\nInspect"];g[label="G\nEdit"];h[label="H\nWallet+DUST",fillcolor="#FFF0D6"];i[label="I\nDeploy",fillcolor="#DDF2E5"];
+  a->b->c->d->e->f->g->h->i;
+}

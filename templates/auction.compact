@@ -1,0 +1,11 @@
+pragma language_version 0.29;
+
+// CLASSROOM MODEL ONLY: public bids, NO custody, bid signatures, privacy,
+// deadlines or anti-front-running logic. DO NOT use with real assets.
+export ledger highestBid: Uint<64>;
+
+export circuit placePublicBid(amount: Uint<64>): [] {
+  const bid = disclose(amount);
+  assert(bid > highestBid, "Bid must be higher than the current bid");
+  highestBid = bid;
+}

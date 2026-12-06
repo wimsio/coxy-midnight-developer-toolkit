@@ -1,0 +1,9 @@
+pragma language_version 0.29;
+
+// Lesson 1: store a PUBLIC Hello World message. Do not store secrets here.
+// The contract state will be visible to everyone on the blockchain.
+export ledger message: Opaque<"string">;
+
+export circuit storeMessage(newMessage: Opaque<"string">): [] {
+  message = disclose(newMessage);
+}

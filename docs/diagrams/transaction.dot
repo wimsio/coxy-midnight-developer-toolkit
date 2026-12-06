@@ -1,0 +1,13 @@
+digraph Tx {
+  graph [rankdir=LR, pad=.1, nodesep=.3, ranksep=.45, bgcolor="white", fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", color="#D8E0E7",fillcolor="#F2F6FB",fontname="DejaVu Sans",fontsize=10,margin="0.14,0.12"];
+  edge [color="#6B7D93",arrowsize=.7,fontsize=9,fontname="DejaVu Sans"];
+  start [label="Choose PUBLIC\nstoreMessage call",fillcolor="#DCEAFE"];
+  read [label="Read current\nledger state"];
+  dust [label="Check local\nDUST funding"];
+  approve [label="1 = approve\n0 = cancel",fillcolor="#FFF1D8"];
+  submit [label="Prove and\nsubmit intent"];
+  verify [label="Indexer transaction +\nnew public state"];
+  result [label="Verified receipt\nOR pending guard",fillcolor="#DFF3E8"];
+  start -> read -> dust -> approve -> submit -> verify -> result;
+}

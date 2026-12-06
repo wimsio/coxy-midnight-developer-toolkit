@@ -1,0 +1,12 @@
+{
+  "schema": "coxy-midnight-student-templates-v1",
+  "network": "preview",
+  "compiler": "0.37.0",
+  "templates": [
+    {"id":"hello","title":"Hello World","skill":"Write a PUBLIC message on chain","stage":"beginner","classroomOnly":true,"deploy":"manual/experimental"},
+    {"id":"counter","title":"Public Counter","skill":"Use a ledger Counter and change state","stage":"beginner","classroomOnly":true,"deploy":"manual/experimental"},
+    {"id":"vote","title":"Vote Counter","skill":"Model yes/no voting (NO identity checks)","stage":"beginner","classroomOnly":true,"deploy":"manual/experimental"},
+    {"id":"escrow","title":"Escrow State Machine","skill":"Model escrow states (NO FUNDS LOCKED)","stage":"beginner","classroomOnly":true,"deploy":"manual/experimental"},
+    {"id":"auction","title":"Public Auction State","skill":"Model increasing bids (NO PAYMENTS)","stage":"intermediate","classroomOnly":true,"deploy":"manual/experimental"}
+  ]
+}

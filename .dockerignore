@@ -1,0 +1,12 @@
+.git/
+node_modules/
+.npm/
+workspace/
+student-workspace/
+managed/
+private-state/
+*.enc.json
+*.seed
+*.mnemonic
+.env*
+*.tgz

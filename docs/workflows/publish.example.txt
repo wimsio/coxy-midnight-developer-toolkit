@@ -1,0 +1,19 @@
+# NOT ENABLED: copy/rename to publish.yml after adding your real GitHub repository URL
+# to package.json and configuring this workflow as an npm trusted publisher.
+name: Publish approved release to npm
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - run: bash tests/run-all.sh
+      - run: npm publish --access public

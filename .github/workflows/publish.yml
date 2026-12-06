@@ -1,0 +1,52 @@
+# Manual-only npm trusted publishing. Maintainer must first:
+# 1. Claim the npm package, choose GitHub repository owner, update package.repository.
+# 2. Configure npm Trusted Publisher for THIS repo + workflow filename publish.yml.
+# 3. Create and REVIEW matching immutable release Git tag.
+name: Publish approved Coxy Midnight release
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Approved Git tag to publish (for example v2.2.3)'
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment: npm-publish
+    timeout-minutes: 15
+    steps:
+      - name: Validate tag format
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 2
+      - name: Checkout reviewed release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag }}
+          persist-credentials: false
+      - name: Use Node and npm trusted-publish capable versions
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - name: Verify tag, source owner and version
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          node - <<'NODE'
+          const p=require('./package.json');
+          const repo=process.env.GITHUB_REPOSITORY;
+          const tag=process.env.RELEASE_TAG;
+          if(tag!==`v${p.version}`) throw Error('Tag and package version mismatch');
+          if(!p.repository || !String(p.repository.url).includes(repo))
+            throw Error('package.repository must match the actual authorized GitHub repository');
+          NODE
+      - name: Run offline verification
+        run: bash scripts/release-verify.sh
+      - name: Publish with npm OIDC trusted publishing
+        run: npm publish --access public

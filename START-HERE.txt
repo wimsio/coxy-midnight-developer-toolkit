@@ -1,0 +1,41 @@
+COXY MIDNIGHT DEVELOPER TOOLKIT v2.2.2 — BEGINNER START
+
+Option A: Numbered Command Center (NO copied commands or contract names)
+  bash start.sh --menu
+  1 Resume compiled contract, 2 Check tNIGHT/DUST, 3 Check registration
+  4 Register NIGHT (separate approval), 5 Resume exact saved lesson
+  6 New Guided, 7 New Express, 8 Faucet, 9 Contracts, 10 GUI, 11 Check tools
+  0 Exit safely; all actions return to the menu.
+
+Option B: Desktop GUI (Ubuntu, or Windows WSL2 Ubuntu with WSLg)
+  1. Install YAD on Ubuntu: sudo apt install yad
+  2. Run: bash start.sh --gui
+  3. Click Create Contract > choose template and name > Compile
+  4. Click Inspect Compiled Folder to see /contract, /keys, /zkir, /compiler
+  5. Wallet, DUST registration and deployment open a secure terminal.
+
+Option C: Terminal guided flow (no graphical desktop required)
+  bash start.sh
+  Choose 1 to start, or Resume when previous session exists.
+  A-I include compiler, workspace, templates, editor, wallet, funding and deploy.
+
+Important:
+  Toolkit/Git checkout and project workspace can be different directories.
+  Default: ~/midnight/issuer-app/contract/ and managed/.
+  Existing encrypted wallet and checkpoints are preserved.
+  No Preview transaction occurs automatically.
+
+Missing export diagnostic on an older installed workspace:
+  bash coxy-issuer.sh repair-sync-feedback
+  bash coxy-issuer.sh wallet-ready
+
+On Windows: install Ubuntu WSL2 and WSLg before attempting YAD GUI.
+From PowerShell in this folder: ./start.ps1 -Gui
+No native Windows Compact compiler or YAD service is installed by this package.
+Read README.md and UPGRADE-v2.2.2.md for full instructions.
+
+
+POST-DEPLOYMENT (v2.2.2): after a Preview contract is independently confirmed,
+open bash start.sh --menu. Number 12 reads public state, 13 calls Hello World
+storeMessage (separate 1/0 approval), 14 status, 15 receipts, 16 reconciliation.
+No redeployment or wallet reset is necessary. See UPGRADE-v2.2.2.md.

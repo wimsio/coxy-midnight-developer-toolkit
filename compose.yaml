@@ -1,0 +1,35 @@
+# Coxy Midnight v2.2.3 - classroom CLI and OPTIONAL local proof server.
+# The Preview RPC and indexer are remote; these containers are NOT a local chain.
+# Launch proof service FIRST for transactions: docker compose --profile proof up -d proof-server
+# Start CLI: docker compose --profile cli run --rm toolkit
+services:
+  toolkit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: coxy-midnight-toolkit:2.2.3
+    stdin_open: true
+    tty: true
+    environment:
+      COXY_ISSUER_APP_DIR: /home/student/midnight/issuer-app
+      COXY_ISSUER_VAULT_DIR: /home/student/.local/share/coxy-midnight-issuer/preview
+      COXY_PROOF_SERVER_URL: http://proof-server:6300
+    volumes:
+      - student-work:/home/student/midnight
+      - student-vault:/home/student/.local/share/coxy-midnight-issuer
+      - student-progress:/home/student/.local/state
+    profiles: ["cli"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    pids_limit: 256
+  proof-server:
+    image: midnightntwrk/proof-server:9.0.2
+    ports:
+      - "127.0.0.1:6300:6300"
+    profiles: ["proof"]
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  student-work:
+  student-vault:
+  student-progress:

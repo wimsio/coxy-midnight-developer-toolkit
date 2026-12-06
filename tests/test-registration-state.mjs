@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import {classifyFunding, isRegistrationUnresolved, readRegistrationAttempt, lookupRegistrationReceipt, syncConnectionIssue, REGISTRATION_STATUSES as S} from '../modules/registration-state.mjs';
+const t=mkdtempSync(join(tmpdir(),'coxy-registration-test-'));
+try {
+  const fund=(night, dust, unregistered)=>({rawNight:BigInt(night),rawDust:BigInt(dust),unregisteredNightUtxos:unregistered});
+  assert.equal(classifyFunding(fund(0,0,0)),S.FUND);
+  assert.equal(classifyFunding(fund(5000,0,2)),S.REGISTER);
+  assert.equal(classifyFunding(fund(5000,0,0)),S.ACCRUAL);
+  assert.equal(classifyFunding(fund(5000,1,0)),S.READY);
+  const pending={status:'SUBMITTED_NOT_YET_VERIFIED',transactionId:'a'.repeat(64)};
+  assert.equal(classifyFunding(fund(5000,0,2),pending),S.UNKNOWN);
+  assert.equal(classifyFunding(fund(5000,1,2),pending),S.READY);
+  assert.equal(isRegistrationUnresolved(pending),true);
+  assert.equal(isRegistrationUnresolved({status:'INDEXER_CONFIRMED'}),false);
+  assert.equal(syncConnectionIssue('WALLET_SYNC_UNVERIFIED: WebSocket is not connected'),true);
+  assert.equal(syncConnectionIssue('unrelated throw'),false);
+  assert.equal(readRegistrationAttempt(t),null);
+  const journal=join(t,'issuer-events.jsonl');
+  writeFileSync(journal,JSON.stringify({operation:'register-dust',status:'ACTION_STARTED'})+'\n'+JSON.stringify({operation:'register-dust',status:'SUBMITTED_NOT_YET_VERIFIED',transactionId:'b'.repeat(64)})+'\n');
+  assert.equal(readRegistrationAttempt(t).transactionId,'b'.repeat(64));
+  assert.deepEqual(await lookupRegistrationReceipt('b'.repeat(64),async()=>({status:'SucceedEntirely',blockHeight:123})),{status:'CONFIRMED',blockHeight:'123'});
+  assert.equal((await lookupRegistrationReceipt('b'.repeat(64),async()=>({status:'SucceedEntirely'}))).status,'UNKNOWN');
+  assert.equal((await lookupRegistrationReceipt('b'.repeat(64),async()=>{throw Error('offline')})).status,'UNKNOWN');
+  assert.equal((await lookupRegistrationReceipt('bad',async()=>({status:'SucceedEntirely',blockHeight:2}))).status,'UNKNOWN');
+  rmSync(journal); writeFileSync(join(t,'other'),'any');symlinkSync(join(t,'other'),journal);
+  assert.throws(()=>readRegistrationAttempt(t),/SYMLINK/);
+  console.log('PASS: registration pending, read-only receipt verification, disconnect classification and DUST readiness safeguards.');
+} finally {rmSync(t,{recursive:true,force:true});}

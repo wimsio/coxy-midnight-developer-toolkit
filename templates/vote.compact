@@ -1,0 +1,15 @@
+pragma language_version 0.29;
+import CompactStandardLibrary;
+
+// CLASSROOM MODEL ONLY: anybody can vote repeatedly; NOT an election contract.
+// The two counters model public yes/no votes without eligibility or anonymity.
+export ledger yesVotes: Counter;
+export ledger noVotes: Counter;
+
+export circuit voteYes(): [] {
+  yesVotes.increment(1);
+}
+
+export circuit voteNo(): [] {
+  noVotes.increment(1);
+}

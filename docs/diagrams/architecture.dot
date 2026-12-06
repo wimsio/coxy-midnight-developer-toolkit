@@ -1,0 +1,23 @@
+digraph Coxy {
+  graph [rankdir=TB, pad=.20, nodesep=.35, ranksep=.45, bgcolor="white", fontname="DejaVu Sans", fontsize=12];
+  node [shape=box, style="rounded,filled", color="#D7E0EA", fillcolor="#F3F7FC", fontname="DejaVu Sans", fontsize=11, margin="0.17,0.12"];
+  edge [color="#637D98", arrowsize=.75];
+  student [label="Student / developer",fillcolor="#DCEAFE"];
+  bash [label="Bash CLI + Command Center"];
+  yad [label="YAD desktop / interaction app"];
+  nix [label="npm / Docker / Nix launchers"];
+  compiler [label="Compact compiler 0.37.0",fillcolor="#E8F5F0"];
+  artifacts [label="Generated contract + ZK artifacts"];
+  wallet [label="Encrypted LOCAL wallet / private state",fillcolor="#FFF5E7"];
+  sdk [label="Midnight.js & Wallet SDK",fillcolor="#DFEFEF"];
+  proof [label="Proof server 9.0.2"];
+  chain [label="Preview RPC + public indexer"];
+  receipt [label="Verified public state / receipt",fillcolor="#DFF4EA"];
+  { rank=same; bash; yad; nix }
+  { rank=same; artifacts; wallet }
+  { rank=same; proof; chain }
+  student -> {bash yad nix}; yad -> bash; nix -> bash;
+  bash -> compiler -> artifacts -> sdk;
+  bash -> wallet -> sdk;
+  sdk -> {proof chain}; chain -> receipt;
+}

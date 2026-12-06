@@ -1,0 +1,9 @@
+# Shell/Compact files must have Linux line endings even from Windows Git.
+*.sh text eol=lf
+*.mjs text eol=lf
+*.compact text eol=lf
+*.json text eol=lf
+*.ps1 text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.nix text eol=lf

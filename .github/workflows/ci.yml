@@ -1,0 +1,26 @@
+name: Coxy Midnight Toolkit CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Use Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run CLI and GUI simulated tests
+        run: npm test
+      - name: Dry run npm contents
+        run: npm pack --dry-run
+      - name: Verify files and release hygiene
+        run: bash scripts/release-verify.sh
