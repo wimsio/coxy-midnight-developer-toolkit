@@ -35,6 +35,8 @@ published npm/GitHub release should be assumed. See [UPGRADE-v2.2.3.md](UPGRADE-
 
 ## v2.2.2: One numbered menu for continuation, wallet and deployment
 
+<img alt="image" src="https://github.com/user-attachments/assets/a16f150d-ef60-47d3-b529-0d030668f9ea" />
+
 Start the **Command Center** without copying or typing complex commands:
 
 ```bash
