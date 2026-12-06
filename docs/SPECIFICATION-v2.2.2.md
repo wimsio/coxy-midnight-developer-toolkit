@@ -337,4 +337,3 @@ Preferred npm path: configure the exact GitHub repository and workflow in npm **
 
 ---
 
-*Maintainer note: no recovery phrases, signing keys, wallet vaults or database credentials belong in published documentation or examples.*
