@@ -1,5 +1,7 @@
 # Coxy Midnight Developer Toolkit v2.2.3 — Distribution & Desktop Interaction
 
+<img  alt="image" src="https://github.com/user-attachments/assets/353d891d-f2f1-42e5-acbb-d76d46ace2f8" />
+
 ## v2.2.3 Distribution: manuals, YAD contract interaction, Docker and Nix
 
 The **v2.2.2 Compact / wallet / deployment core is preserved**. Distribution
