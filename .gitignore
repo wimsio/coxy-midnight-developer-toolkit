@@ -49,3 +49,6 @@ dist/
 # Per-student progress is local-only and must never enter Git
 student-session.json
 .coxy-session*
+
+# Local Playground dependencies
+developer/operator-studio/vendor/
