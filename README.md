@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./images/studio.png" alt="Coxy Plutus Studio" >
+</p>
+
 # Coxy Midnight Developer Toolkit v2.2.3 — Distribution & Desktop Interaction
 
 ## v2.2.3 Distribution: manuals, YAD contract interaction, Docker and Nix
@@ -18,6 +22,9 @@ or `bash start.sh --menu` (numbered CLI).
 Docker and Nix must be acceptance-tested on their own hosts; no Nix lock or
 published npm/GitHub release should be assumed. See [UPGRADE-v2.2.3.md](UPGRADE-v2.2.3.md).
 
+<p align="center">
+  <img src="./images/cli.png" alt="Coxy Plutus Studio" >
+</p>
 
 **Baseline:** v2.2.2 live Preview deployment and state-read workflow. This update adds a dedicated YAD interaction app, expanded Docker/Nix distribution, publication safeguards and two detailed documents. The code is prepared for GitHub/npm publication, **but has not been published online**.
 
@@ -29,7 +36,9 @@ published npm/GitHub release should be assumed. See [UPGRADE-v2.2.3.md](UPGRADE-
 
 **Nix:** `nix develop` after generating/reviewing `flake.lock`; the devShell brings Node 24, Git, YAD and Docker CLI but not Compact binary or daemon.
 
----
+<p align="center">
+  <img src="./images/gui.png" alt="Coxy Plutus Studio" >
+</p>
 
 ## v2.2.2: One numbered menu for continuation, wallet and deployment
 
