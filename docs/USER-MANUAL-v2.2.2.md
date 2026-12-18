@@ -509,6 +509,4 @@ coxy-midnight start --menu
 - npm trusted publishing: https://docs.npmjs.com/trusted-publishers/
 - Project upgrade and interaction semantics: [`UPGRADE-v2.2.2.md`](../UPGRADE-v2.2.2.md)
 
----
 
-**End of manual.** The learning goal is to understand what each operation does and how it is verified—not merely to make commands report PASS. Preserve your local wallet and private state, keep public messages non-sensitive, and never bypass the separate approval gates.

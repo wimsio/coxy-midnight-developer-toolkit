@@ -259,4 +259,3 @@ The toolkit now stops after compilation/editing to explain **wallet creation** b
    needed and is a separate real transaction requiring approval.
 8. Only after DUST is available, choose **1 = DEPLOY / 0 = Cancel** at Stage I.
 
-All choices are visible. Only passwords and private recovery input are hidden.
